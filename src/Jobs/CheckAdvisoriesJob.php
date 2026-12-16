@@ -42,6 +42,7 @@ class CheckAdvisoriesJob implements ShouldQueue
         $lastReportRanAt = Cache::get(ReportJob::LAST_RAN_AT_CACHE_KEY);
         $minMinutesAfterReport = (int) config('kite.advisories_min_minutes_after_report', 15);
 
-        return $lastReportRanAt?->gt(now()->subMinutes($minMinutesAfterReport)) ?? false;
+        return is_int($lastReportRanAt)
+            && $lastReportRanAt > now()->subMinutes($minMinutesAfterReport)->getTimestamp();
     }
 }
