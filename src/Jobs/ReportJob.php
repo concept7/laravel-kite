@@ -40,6 +40,10 @@ class ReportJob implements ShouldQueue
             ->addActions($actions)
             ->report();
 
-        Cache::put(self::LAST_RAN_AT_CACHE_KEY, now(), now()->addHours(2));
+        Cache::put(
+            self::LAST_RAN_AT_CACHE_KEY,
+            now()->getTimestamp(),
+            now()->addHours(2),
+        );
     }
 }
