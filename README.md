@@ -59,7 +59,7 @@ php artisan kite:report              # Report project metadata (and run an inlin
 php artisan kite:check-advisories    # Run a standalone advisory scan
 ```
 
-`kite:report` is **not** scheduled automatically — it's meant to be triggered by your deploy pipeline (the moment package/version data actually changes), or run manually. `kite:check-advisories` **is** scheduled automatically, hourly, as a safety net between deploys; it skips itself if `kite:report` already ran within `advisories_min_minutes_after_report` minutes, so the two never submit two independent scans moments apart.
+`kite:report` is **not** scheduled automatically — it's meant to be triggered by your deploy pipeline (the moment package/version data actually changes), or run manually. `kite:check-advisories` **is** scheduled automatically, every thirty minutes, as a safety net between deploys; it skips itself if `kite:report` already ran within `advisories_min_minutes_after_report` minutes, so the two never submit two independent scans moments apart.
 
 ### When to run `kite:report`
 

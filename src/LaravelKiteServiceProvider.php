@@ -33,6 +33,6 @@ class LaravelKiteServiceProvider extends ServiceProvider
         // which is the actual moment package/version data changes. A daily cron on
         // top of that is redundant and can race kite:check-advisories below, since
         // both independently scan and submit advisories for the same project.
-        $schedule->command(LaravelKiteCheckAdvisoriesCommand::class)->hourly();
+        $schedule->command(LaravelKiteCheckAdvisoriesCommand::class)->everyThirtyMinutes();
     }
 }
