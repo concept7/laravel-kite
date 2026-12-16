@@ -5,6 +5,7 @@ namespace Concept7\LaravelKite\Commands;
 use Concept7\Kite\KiteConfig;
 use Concept7\LaravelKite\Jobs\ReportJob;
 use Illuminate\Console\Command;
+use Throwable;
 
 class LaravelKiteReportCommand extends Command
 {
@@ -25,9 +26,17 @@ class LaravelKiteReportCommand extends Command
             return self::FAILURE;
         }
 
-        dispatch(new ReportJob);
+        try {
+            dispatch_sync(new ReportJob);
+        } catch (Throwable $exception) {
+            report($exception);
 
-        $this->info('Report dispatched.');
+            $this->warn('Report failed: '.$exception->getMessage());
+
+            return self::SUCCESS;
+        }
+
+        $this->info('Report sent.');
 
         return self::SUCCESS;
     }
